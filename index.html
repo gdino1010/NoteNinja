@@ -1,14 +1,211 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>noteninja</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sheet Music Practice</title>
   </head>
   <body>
-    <p>Hello</p>
-    <div id="app"></div>
+    <main>
+      <header>
+        <div>
+          <h1>Sheet music practice</h1>
+          <p>Read the note on the staff and type its letter name.</p>
+        </div>
+        <button id="theme" class="secondary" type="button" aria-pressed="false">
+          Dark mode
+        </button>
+      </header>
+      <section class="panel" aria-label="Note identification exercise">
+        <div class="modebar" aria-label="Exercise mode">
+          <button id="practiceMode" type="button" aria-pressed="true">
+            Practice</button
+          ><button id="testMode" type="button" aria-pressed="false">
+            Timed test
+          </button>
+        </div>
+        <div class="settings">
+          <div>
+            <label for="clef">Clef</label
+            ><select id="clef">
+              <option value="mixed">Both clefs</option>
+              <option value="treble">Treble clef only</option>
+              <option value="bass">Bass clef only</option>
+            </select>
+          </div>
+          <div>
+            <label for="range">Note range</label
+            ><select id="range">
+              <option value="staff">Staff only</option>
+              <option value="one">One ledger line</option>
+              <option value="two">Two ledger lines</option>
+            </select>
+          </div>
+        </div>
+        <div id="testSetup" class="test-setup" hidden>
+          <div>
+            <label for="testCount">Number of notes</label
+            ><select id="testCount">
+              <option value="25">25 notes</option>
+              <option value="50" selected>50 notes</option>
+              <option value="100">100 notes</option>
+            </select>
+          </div>
+          <button id="startTest" type="button">Start test</button>
+        </div>
+        <div id="testStatus" class="test-status" hidden>
+          <div class="test-top">
+            <div>
+              <span class="eyebrow">Progress</span
+              ><strong id="testProgress">0 / 50</strong>
+            </div>
+            <div style="text-align: right">
+              <span class="eyebrow">Elapsed time</span
+              ><strong id="timer">0:00.00</strong>
+            </div>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            id="progressBar"
+            aria-label="Test progress"
+            aria-valuemin="0"
+            aria-valuemax="50"
+            aria-valuenow="0"
+          >
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div id="stats" class="stats" aria-label="Practice statistics">
+          <div class="stat">
+            <strong id="correct">0</strong><span>Correct</span>
+          </div>
+          <div class="stat">
+            <strong id="attempted">0</strong><span>Answered</span>
+          </div>
+          <div class="stat">
+            <strong id="accuracy">--</strong><span>Accuracy</span>
+          </div>
+          <div class="stat">
+            <strong id="streak">0</strong><span>Streak</span>
+          </div>
+        </div>
+        <div id="exercise" class="exercise">
+          <div class="eyebrow">Identify this note</div>
+          <div id="clefLabel" class="clef-label"></div>
+          <div class="staff-wrap">
+            <svg
+              id="staff"
+              viewBox="0 0 440 216"
+              role="img"
+              aria-label="Musical staff with one note"
+            >
+              <g id="lines" stroke="currentColor" stroke-width="1.5"></g>
+              <g id="clefGlyph" fill="currentColor"></g>
+              <g id="noteGlyph" fill="currentColor" stroke="currentColor"></g>
+            </svg>
+          </div>
+          <form id="answerForm" class="answer-row" autocomplete="off">
+            <input
+              id="answer"
+              type="text"
+              maxlength="1"
+              inputmode="text"
+              autocapitalize="characters"
+              spellcheck="false"
+              placeholder="A-G"
+              aria-label="Note letter, A through G"
+              aria-describedby="instructions"
+            /><button id="submit" type="submit">Check note</button>
+          </form>
+          <p class="hint" id="instructions">
+            Type A, B, C, D, E, F or G, then press Enter.
+          </p>
+          <div
+            id="feedback"
+            class="feedback neutral"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </div>
+        <div id="tools" class="tools">
+          <button id="skip" class="secondary" type="button">Skip note</button
+          ><button id="reset" class="secondary" type="button">
+            Reset score
+          </button>
+        </div>
+        <div id="testMessage" class="test-message" hidden>
+          <h2 id="resultTitle">Ready to test?</h2>
+          <p id="resultText">
+            The timer starts when you press Start test. Each answer advances
+            automatically.
+          </p>
+        </div>
+      </section>
+      <section
+        id="bestPanel"
+        class="panel best-panel"
+        hidden
+        aria-label="Personal best times"
+      >
+        <h2>Personal bests</h2>
+        <p id="recordCategory" class="small"></p>
+        <div class="best-summary">
+          <div>
+            <span>Fastest completed</span><strong id="bestAny">--</strong
+            ><span id="bestAnyAccuracy"></span>
+          </div>
+          <div>
+            <span>Fastest 100% accurate</span
+            ><strong id="bestPerfect">--</strong>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Time</th>
+              <th>Accuracy</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="recordRows"></tbody>
+        </table>
+        <p id="recordNote" class="record-note">
+          Top 5 completed times for the selected clef, range and note count.
+          Records are saved locally in this browser.
+        </p>
+      </section>
+      <details id="reference">
+        <summary>Note-reading reference</summary>
+        <div class="reference">
+          <div class="ref-card">
+            <h2>Treble clef</h2>
+            <p>Lines (bottom to top): <strong>E G B D F</strong></p>
+            <p>Every Good Boy Does Fine</p>
+            <p>Spaces (bottom to top): <strong>F A C E</strong></p>
+            <p>Remember FACE.</p>
+          </div>
+          <div class="ref-card">
+            <h2>Bass clef</h2>
+            <p>Lines (bottom to top): <strong>G B D F A</strong></p>
+            <p>Good Boys Do Fine Always</p>
+            <p>Spaces (bottom to top): <strong>A C E G</strong></p>
+            <p>All Cows Eat Grass.</p>
+          </div>
+        </div>
+        <p class="small">
+          The musical alphabet repeats A B C D E F G. Each step from a line to
+          the next space (or space to line) moves one letter. Ledger lines
+          extend the staff above or below. Middle C is one ledger line below the
+          treble staff and one above the bass staff.
+        </p>
+      </details>
+      <footer>
+        Natural notes only &middot; No octave number required &middot; Works
+        offline
+      </footer>
+    </main>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

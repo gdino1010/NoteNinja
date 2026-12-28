@@ -327,10 +327,13 @@ header {
   max-width: 100%;
   height: auto;
   border-radius: 12px;
-  filter: brightness(0.48) saturate(1.4);
 }
-:root[data-theme="dark"] .brand-logo {
-  filter: none;
+.brand-logo-dark,
+:root[data-theme="dark"] .brand-logo-light {
+  display: none;
+}
+:root[data-theme="dark"] .brand-logo-dark {
+  display: block;
 }
 .modebar {
   display: flex;

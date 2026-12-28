@@ -263,12 +263,11 @@ button:disabled {
   margin-top: 12px;
 }
 .feedback {
+  /* Reserve two lines so feedback never shifts the controls or scroll position. */
+  min-height: 60px;
   padding-top: 12px;
   font-size: 16px;
   font-weight: 650;
-}
-.feedback:empty {
-  display: none;
 }
 .feedback.good {
   color: var(--good);

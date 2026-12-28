@@ -110,6 +110,10 @@ function feedback(message, kind = "neutral") {
   $("feedback").textContent = message;
   $("feedback").className = "feedback " + kind;
 }
+function focusAnswer() {
+  const answer = $("answer");
+  if (document.activeElement !== answer) answer.focus({ preventScroll: true });
+}
 function next(focus = true) {
   const mode = $("clef").value;
   const [lo, hi] = bounds[$("range").value];
@@ -127,14 +131,14 @@ function next(focus = true) {
   $("submit").textContent = state.running ? "Submit" : "Check note";
   $("skip").disabled = false;
   if (!state.running) feedback("");
-  if (focus) $("answer").focus();
+  if (focus) focusAnswer();
 }
 function grade(skipped = false) {
   if (state.graded) return;
   const answer = $("answer").value.trim().toUpperCase();
   if (!skipped && !/^[A-G]$/.test(answer)) {
     feedback("Enter one letter from A to G.");
-    $("answer").focus();
+    focusAnswer();
     return;
   }
   state.graded = true;
@@ -167,9 +171,9 @@ function grade(skipped = false) {
   }
   $("submit").textContent = "Next note";
   $("skip").disabled = true;
-  // Keep the mobile keyboard open and let the next letter replace this answer.
-  $("answer").focus({ preventScroll: true });
-  $("answer").select();
+  // Keep the keyboard open without scrolling to a text selection.
+  $("answer").value = "";
+  focusAnswer();
 }
 const storageKey = "sheetMusicPractice.records.v1",
   themeKey = "sheetMusicPractice.theme.v1",

@@ -4,155 +4,226 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href="./src/assets/noteninja-icon.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./src/assets/apple-touch-icon-v3.png" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./src/assets/apple-touch-icon-v3.png"
+    />
     <link rel="stylesheet" href="./src/style.css" />
     <title>NoteNinja — Sheet Music Practice</title>
   </head>
   <body>
+    <svg
+      class="icon-sprite"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <symbol id="icon-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+          />
+        </symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24">
+          <path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z" />
+        </symbol>
+        <symbol id="icon-sound" viewBox="0 0 24 24">
+          <path
+            d="m11 4-5 4H3v8h3l5 4V4Zm4 4a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"
+          />
+        </symbol>
+        <symbol id="icon-muted" viewBox="0 0 24 24">
+          <path d="m11 4-5 4H3v8h3l5 4V4Zm5 5 6 6m0-6-6 6" />
+        </symbol>
+        <symbol id="icon-practice" viewBox="0 0 24 24">
+          <path d="M9 18V5l12-3v13M9 9l12-3" />
+          <ellipse cx="6" cy="18" rx="3" ry="2.5" />
+          <ellipse cx="18" cy="15" rx="3" ry="2.5" />
+        </symbol>
+        <symbol id="icon-timer" viewBox="0 0 24 24">
+          <circle cx="12" cy="14" r="8" />
+          <path d="M12 10v4l2 1M9 2h6m-3 0v4m6 1 2-2" />
+        </symbol>
+      </defs>
+    </svg>
     <main>
       <header>
         <div class="brand">
           <h1>
-            <img class="brand-logo brand-logo-light" src="./src/assets/noteninja-logo-light.png" alt="NoteNinja" width="2172" height="724" />
-            <img class="brand-logo brand-logo-dark" src="./src/assets/noteninja-logo.png" alt="NoteNinja" width="2172" height="724" />
+            <img
+              class="brand-logo brand-logo-light"
+              src="./src/assets/noteninja-logo-light.png"
+              alt="NoteNinja"
+              width="2172"
+              height="724"
+            />
+            <img
+              class="brand-logo brand-logo-dark"
+              src="./src/assets/noteninja-logo.png"
+              alt="NoteNinja"
+              width="2172"
+              height="724"
+            />
           </h1>
-          <p>Read the note on the staff and type its letter name.</p>
         </div>
         <div class="header-actions" aria-label="Preferences">
-          <button id="theme" class="secondary" type="button" aria-pressed="false">
-            Dark mode
+          <button
+            id="theme"
+            class="secondary"
+            type="button"
+            aria-pressed="false"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use id="themeIcon" href="#icon-moon" /></svg
+            ><span id="themeLabel">Dark mode</span>
           </button>
-          <button id="sound" class="secondary" type="button" aria-pressed="true">
-            Sound on
+          <button
+            id="sound"
+            class="secondary"
+            type="button"
+            aria-pressed="true"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use id="soundIcon" href="#icon-sound" /></svg
+            ><span id="soundLabel">Sound on</span>
           </button>
         </div>
       </header>
-      <section class="panel" aria-label="Note identification exercise">
-        <div class="modebar" aria-label="Exercise mode">
+      <div class="workspace">
+        <nav class="panel modebar" aria-label="Exercise mode">
           <button id="practiceMode" type="button" aria-pressed="true">
-            Practice</button
-          ><button id="testMode" type="button" aria-pressed="false">
-            Timed test
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="#icon-practice" /></svg
+            ><span>Practice</span>
           </button>
-        </div>
-        <div class="settings">
-          <div>
-            <label for="clef">Clef</label
-            ><select id="clef">
-              <option value="mixed">Both clefs</option>
-              <option value="treble">Treble clef only</option>
-              <option value="bass">Bass clef only</option>
-            </select>
-          </div>
-          <div>
-            <label for="range">Note range</label
-            ><select id="range">
-              <option value="staff">Staff only</option>
-              <option value="one">One ledger line</option>
-              <option value="two">Two ledger lines</option>
-            </select>
-          </div>
-        </div>
-        <div id="testSetup" class="test-setup" hidden>
-          <div>
-            <label for="testCount">Number of notes</label
-            ><select id="testCount">
-              <option value="25">25 notes</option>
-              <option value="50" selected>50 notes</option>
-              <option value="100">100 notes</option>
-            </select>
-          </div>
-          <button id="startTest" type="button">Start test</button>
-        </div>
-        <div id="testStatus" class="test-status" hidden>
-          <div class="test-top">
+          <button id="testMode" type="button" aria-pressed="false">
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="#icon-timer" /></svg
+            ><span>Timed test</span>
+          </button>
+        </nav>
+        <section class="panel settings-panel" aria-label="Exercise settings">
+          <div class="settings">
             <div>
-              <span class="eyebrow">Progress</span
-              ><strong id="testProgress">0 / 50</strong>
+              <label for="clef">Clef</label
+              ><select id="clef">
+                <option value="mixed">Both clefs</option>
+                <option value="treble">Treble clef only</option>
+                <option value="bass">Bass clef only</option>
+              </select>
             </div>
-            <div style="text-align: right">
-              <span class="eyebrow">Elapsed time</span
-              ><strong id="timer">0:00.00</strong>
+            <div>
+              <label for="range">Note range</label
+              ><select id="range">
+                <option value="staff">Staff only</option>
+                <option value="one">One ledger line</option>
+                <option value="two">Two ledger lines</option>
+              </select>
             </div>
           </div>
-          <div
-            class="progress-track"
-            role="progressbar"
-            id="progressBar"
-            aria-label="Test progress"
-            aria-valuemin="0"
-            aria-valuemax="50"
-            aria-valuenow="0"
-          >
-            <div id="progressFill" class="progress-fill"></div>
+          <div id="testSetup" class="test-setup" hidden>
+            <div>
+              <label for="testCount">Number of notes</label
+              ><select id="testCount">
+                <option value="25">25 notes</option>
+                <option value="50" selected>50 notes</option>
+                <option value="100">100 notes</option>
+              </select>
+            </div>
+            <button id="startTest" type="button">Start test</button>
           </div>
-        </div>
-        <div id="stats" class="stats" aria-label="Practice statistics">
-          <div class="stat">
-            <strong id="correct">0</strong><span>Correct</span>
-          </div>
-          <div class="stat">
-            <strong id="attempted">0</strong><span>Answered</span>
-          </div>
-          <div class="stat">
-            <strong id="accuracy">--</strong><span>Accuracy</span>
-          </div>
-          <div class="stat">
-            <strong id="streak">0</strong><span>Streak</span>
-          </div>
-        </div>
-        <div id="exercise" class="exercise">
-          <div class="eyebrow">Identify this note</div>
-          <div id="clefLabel" class="clef-label"></div>
-          <div class="staff-wrap">
-            <svg
-              id="staff"
-              viewBox="0 0 440 216"
-              role="img"
-              aria-label="Musical staff with one note"
+        </section>
+        <section
+          id="sessionPanel"
+          class="panel session-panel"
+          aria-label="Note identification exercise"
+        >
+          <div id="testStatus" class="test-status" hidden>
+            <div class="test-top">
+              <div>
+                <span class="eyebrow">Progress</span
+                ><strong id="testProgress">0 / 50</strong>
+              </div>
+              <div style="text-align: right">
+                <span class="eyebrow">Elapsed time</span
+                ><strong id="timer">0:00.00</strong>
+              </div>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              id="progressBar"
+              aria-label="Test progress"
+              aria-valuemin="0"
+              aria-valuemax="50"
+              aria-valuenow="0"
             >
-              <g id="lines" stroke="currentColor" stroke-width="1.5"></g>
-              <g id="clefGlyph" fill="currentColor"></g>
-              <g id="noteGlyph" fill="currentColor" stroke="currentColor"></g>
-            </svg>
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
           </div>
-          <form id="answerForm" class="answer-row" autocomplete="off">
-            <input
-              id="answer"
-              type="text"
-              maxlength="1"
-              inputmode="text"
-              autocapitalize="characters"
-              spellcheck="false"
-              placeholder="A-G"
-              aria-label="Note letter, A through G"
-              aria-describedby="instructions"
-            /><button id="submit" type="submit">Check note</button>
-          </form>
-          <p class="hint" id="instructions">
-            Type A, B, C, D, E, F or G, then press Enter.
-          </p>
-          <div
-            id="feedback"
-            class="feedback neutral"
-            role="status"
-            aria-live="polite"
-          ></div>
-        </div>
-        <div id="tools" class="tools">
-          <button id="skip" class="secondary" type="button">Skip note</button
-          ><button id="reset" class="secondary" type="button">
-            Reset score
-          </button>
-        </div>
-        <div id="testMessage" class="test-message" hidden>
-          <h2 id="resultTitle">Ready to test?</h2>
-          <p id="resultText">
-            The timer starts when you press Start test. Each answer advances
-            automatically.
-          </p>
-        </div>
-      </section>
+          <div id="stats" class="stats" aria-label="Practice statistics">
+            <div class="stat">
+              <strong id="correct">0</strong><span>Correct</span>
+            </div>
+            <div class="stat">
+              <strong id="attempted">0</strong><span>Answered</span>
+            </div>
+            <div class="stat">
+              <strong id="accuracy">--</strong><span>Accuracy</span>
+            </div>
+            <div class="stat">
+              <strong id="streak">0</strong><span>Streak</span>
+            </div>
+          </div>
+          <div id="exercise" class="exercise">
+            <div class="eyebrow">Identify this note</div>
+            <div id="clefLabel" class="clef-label"></div>
+            <div class="staff-wrap">
+              <svg
+                id="staff"
+                viewBox="0 0 440 216"
+                role="img"
+                aria-label="Musical staff with one note"
+              >
+                <g id="lines" stroke="currentColor" stroke-width="1.5"></g>
+                <g id="clefGlyph" fill="currentColor"></g>
+                <g id="noteGlyph" fill="currentColor" stroke="currentColor"></g>
+              </svg>
+            </div>
+            <form id="answerForm" class="answer-row" autocomplete="off">
+              <input
+                id="answer"
+                type="text"
+                maxlength="1"
+                inputmode="text"
+                autocapitalize="characters"
+                spellcheck="false"
+                placeholder="A-G"
+                aria-label="Note letter, A through G"
+                aria-describedby="instructions"
+              /><button id="submit" type="submit">Check note</button>
+            </form>
+            <p class="hint" id="instructions">Type A–G, then press Enter.</p>
+            <div
+              id="feedback"
+              class="feedback neutral"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </div>
+          <div id="tools" class="tools">
+            <button id="skip" class="secondary" type="button">Skip note</button
+            ><button id="reset" class="secondary" type="button">
+              Reset score
+            </button>
+          </div>
+          <div id="testMessage" class="test-message" hidden>
+            <h2 id="resultTitle"></h2>
+            <p id="resultText"></p>
+          </div>
+        </section>
+      </div>
       <section
         id="bestPanel"
         class="panel best-panel"

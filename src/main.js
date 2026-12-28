@@ -193,7 +193,11 @@ let records = {};
 let soundEnabled = readStorage(soundKey) !== "off";
 function updateSound() {
   setSoundEnabled(soundEnabled);
-  $("sound").textContent = soundEnabled ? "Sound on" : "Sound off";
+  $("soundIcon").setAttribute(
+    "href",
+    soundEnabled ? "#icon-sound" : "#icon-muted",
+  );
+  $("soundLabel").textContent = soundEnabled ? "Sound on" : "Sound off";
   $("sound").setAttribute("aria-pressed", String(soundEnabled));
 }
 updateSound();
@@ -210,7 +214,8 @@ try {
 }
 function theme(dark) {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  $("theme").textContent = dark ? "Light mode" : "Dark mode";
+  $("themeIcon").setAttribute("href", dark ? "#icon-sun" : "#icon-moon");
+  $("themeLabel").textContent = dark ? "Light mode" : "Dark mode";
   $("theme").setAttribute("aria-pressed", String(dark));
 }
 const savedTheme = readStorage(themeKey);
@@ -314,22 +319,22 @@ function layout() {
   $("stats").hidden = test && !run && !done;
   $("exercise").hidden = test && !run;
   $("tools").hidden = test && !run;
-  $("testMessage").hidden = !test || run;
+  $("sessionPanel").hidden = test && !run && !done;
+  $("testMessage").hidden = !test || !done;
   $("bestPanel").hidden = !test;
   $("reference").hidden = run;
   $("reset").textContent = run ? "Cancel test" : "Reset score";
   $("instructions").textContent = run
     ? "Type A–G and press Enter. Each answer advances automatically."
-    : "Type A, B, C, D, E, F or G, then press Enter.";
+    : "Type A–G, then press Enter.";
   if (test) renderRecords();
 }
 function ready() {
   state.finished = false;
   state.elapsed = 0;
   resetStats();
-  $("resultTitle").textContent = "Ready to test?";
-  $("resultText").textContent =
-    "The timer starts when you press Start test. Each answer advances automatically. Incorrect or skipped notes count against accuracy.";
+  $("resultTitle").textContent = "";
+  $("resultText").textContent = "";
   layout();
 }
 function setMode(mode) {

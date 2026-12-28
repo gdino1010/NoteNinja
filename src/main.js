@@ -165,10 +165,11 @@ function grade(skipped = false) {
     next();
     return;
   }
-  $("answer").readOnly = true;
   $("submit").textContent = "Next note";
   $("skip").disabled = true;
-  $("submit").focus();
+  // Keep the mobile keyboard open and let the next letter replace this answer.
+  $("answer").focus({ preventScroll: true });
+  $("answer").select();
 }
 const storageKey = "sheetMusicPractice.records.v1",
   themeKey = "sheetMusicPractice.theme.v1",
@@ -417,9 +418,12 @@ for (const id of ["clef", "range", "testCount"])
     else if (!state.running) ready();
   });
 $("answer").addEventListener("input", () => {
-  $("answer").value = $("answer")
+  const answer = $("answer")
     .value.toUpperCase()
     .replace(/[^A-G]/g, "");
+  // Mobile keyboards can insert text without a letter keydown event.
+  if (state.mode === "practice" && state.graded && answer) next(false);
+  $("answer").value = answer;
 });
 document.addEventListener("keydown", (e) => {
   if (

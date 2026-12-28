@@ -306,7 +306,14 @@ header {
   justify-content: space-between;
   gap: 12px;
 }
-#theme {
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.header-actions button {
   white-space: nowrap;
   font-size: 13px;
   flex-shrink: 0;
@@ -320,6 +327,10 @@ header {
   max-width: 100%;
   height: auto;
   border-radius: 12px;
+  filter: brightness(0.48) saturate(1.4);
+}
+:root[data-theme="dark"] .brand-logo {
+  filter: none;
 }
 .modebar {
   display: flex;
@@ -441,7 +452,7 @@ th:last-child {
   display: none;
 }
 @media (max-width: 480px) {
-  #theme {
+  .header-actions button {
     padding: 8px 10px;
   }
   .best-summary strong {

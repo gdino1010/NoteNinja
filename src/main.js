@@ -1,4 +1,4 @@
-"use strict";
+import { playSound, setSoundEnabled } from "./sounds.js";
 const $ = (id) => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
 const paths = {
@@ -154,6 +154,7 @@ function grade(skipped = false) {
       "bad",
     );
   }
+  playSound(right ? "correct" : "wrong");
   updateStats();
   if (state.running) {
     updateTimer();
@@ -170,7 +171,8 @@ function grade(skipped = false) {
   $("submit").focus();
 }
 const storageKey = "sheetMusicPractice.records.v1",
-  themeKey = "sheetMusicPractice.theme.v1";
+  themeKey = "sheetMusicPractice.theme.v1",
+  soundKey = "sheetMusicPractice.sound.v1";
 let storageOK = true;
 function readStorage(key) {
   try {
@@ -188,6 +190,19 @@ function writeStorage(key, value) {
   }
 }
 let records = {};
+let soundEnabled = readStorage(soundKey) !== "off";
+function updateSound() {
+  setSoundEnabled(soundEnabled);
+  $("sound").textContent = soundEnabled ? "Sound on" : "Sound off";
+  $("sound").setAttribute("aria-pressed", String(soundEnabled));
+}
+updateSound();
+$("sound").addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+  updateSound();
+  writeStorage(soundKey, soundEnabled ? "on" : "off");
+  if (soundEnabled) playSound("correct");
+});
 try {
   records = JSON.parse(readStorage(storageKey) || "{}") || {};
 } catch (e) {
@@ -336,12 +351,14 @@ function startTest() {
   state.start = performance.now();
   updateTimer();
   state.clock = setInterval(updateTimer, 30);
+  playSound("start");
   $("answer").focus();
 }
 function finishTest() {
   updateTimer();
   stopClock();
   state.finished = true;
+  playSound("finish", 0.18);
   const r = {
     ms: Math.round(state.elapsed),
     correct: state.correct,

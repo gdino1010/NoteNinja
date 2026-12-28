@@ -25,6 +25,8 @@ npm run dev
 
 Open the local URL printed in your terminal. Vite updates the page as you edit the source files.
 
+You can also open `index.html` using IntelliJ's browser button without starting Vite. Styles, scripts, and images use relative paths so IntelliJ's built-in web server can serve the app directly.
+
 ## How to use
 
 ### Practice
@@ -66,6 +68,7 @@ Deploy the generated `dist/` directory to a static hosting service. The preview 
 index.html         Page structure and controls
 src/main.js        Note generation, SVG drawing, scoring, timer, and storage
 src/style.css      Layout, responsive styles, and theme colors
+src/assets/        NoteNinja logo and browser tab icon
 vite.config.js     Vite development configuration
 package.json       Dependencies and npm commands
 package-lock.json  Locked dependency versions

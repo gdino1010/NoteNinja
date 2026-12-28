@@ -1,6 +1,4 @@
-import "./style.css";
-
-("use strict");
+"use strict";
 const $ = (id) => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
 const paths = {

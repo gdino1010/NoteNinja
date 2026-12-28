@@ -3,13 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sheet Music Practice</title>
+    <link rel="icon" type="image/png" href="./src/assets/noteninja-icon.png" />
+    <link rel="apple-touch-icon" href="./src/assets/noteninja-icon.png" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <title>NoteNinja — Sheet Music Practice</title>
   </head>
   <body>
     <main>
       <header>
-        <div>
-          <h1>Sheet music practice</h1>
+        <div class="brand">
+          <h1><img class="brand-logo" src="./src/assets/noteninja-logo.png" alt="NoteNinja" width="2172" height="724" /></h1>
           <p>Read the note on the staff and type its letter name.</p>
         </div>
         <button id="theme" class="secondary" type="button" aria-pressed="false">
@@ -206,6 +209,6 @@
         offline
       </footer>
     </main>
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="./src/main.js"></script>
   </body>
 </html>

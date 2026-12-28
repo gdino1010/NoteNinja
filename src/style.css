@@ -309,6 +309,17 @@ header {
 #theme {
   white-space: nowrap;
   font-size: 13px;
+  flex-shrink: 0;
+}
+.brand {
+  min-width: 0;
+}
+.brand-logo {
+  display: block;
+  width: 360px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
 }
 .modebar {
   display: flex;

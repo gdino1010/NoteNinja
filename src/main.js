@@ -6,6 +6,7 @@ const paths = {
     "M314 801Q300 854 291.0 906.0Q282 958 282 1012Q282 1059 288.5 1100.5Q295 1142 307 1177Q320 1217 341.0 1252.5Q362 1288 385.5 1311.0Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524.0 1156.0Q534 1106 534 1049Q534 978 515.0 907.5Q496 837 459.5 775.0Q423 713 372 666L407 498Q422 500 432.0 501.0Q442 502 447 502Q508 502 556.0 467.5Q604 433 632.5 377.0Q661 321 661 254Q661 177 621.5 115.5Q582 54 503 25Q508 8 532 -117Q538 -147 541.0 -164.5Q544 -182 545.0 -195.0Q546 -208 546 -225Q546 -275 521.5 -314.5Q497 -354 455.5 -376.0Q414 -398 363 -398Q311 -398 271.0 -378.5Q231 -359 208.0 -324.5Q185 -290 185 -245Q185 -197 211.5 -165.0Q238 -133 287 -133Q329 -133 355.5 -163.5Q382 -194 382 -236Q382 -272 357.0 -299.0Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472.0 -320.0Q511 -275 511 -205Q511 -188 507.0 -159.5Q503 -131 493 -91Q483 -51 477.5 -25.0Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96.0 184.0Q50 266 50 361Q50 451 91 530Q132 609 192.5 675.0Q253 741 314 801ZM341 826Q364 838 390.0 870.5Q416 903 440.0 945.0Q464 987 479.0 1029.5Q494 1072 494 1106Q494 1142 483.0 1163.0Q472 1184 445 1184Q421 1184 398.5 1162.0Q376 1140 358.5 1103.5Q341 1067 331.0 1022.0Q321 977 321 930Q321 898 327.5 872.0Q334 846 341 826ZM398 379Q371 373 347.0 353.5Q323 334 308.5 306.5Q294 279 294 248Q294 223 307.0 196.5Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 301.5 151.0Q271 176 253.5 211.5Q236 247 236 287Q236 330 253.5 370.0Q271 410 302.5 442.0Q334 474 374 490L345 641Q229 547 174.5 456.5Q120 366 120 277Q120 212 154.0 156.0Q188 100 247.0 65.5Q306 31 380 31Q400 31 420.5 35.0Q441 39 464 45ZM495 55Q593 97 593 227Q593 270 571.0 305.5Q549 341 512.0 362.0Q475 383 429 383Z",
   bass: "M50 123Q216 231 288 301Q336 348 373.0 408.5Q410 469 431.5 536.0Q453 603 453 669Q453 728 435.0 773.5Q417 819 383.0 845.0Q349 871 302 871Q284 871 264.5 867.0Q245 863 224 855Q181 839 158.0 813.5Q135 788 135 765Q135 756 143.0 752.0Q151 748 158 748Q168 748 183 752Q190 754 196.5 755.0Q203 756 210 756Q248 756 272.0 733.5Q296 711 296 674Q296 638 266.0 612.0Q236 586 195 586Q146 586 111.0 617.0Q76 648 76 697Q76 756 109.0 802.0Q142 848 198.5 874.0Q255 900 324 900Q400 900 460.0 867.0Q520 834 555.5 776.5Q591 719 591 646Q591 551 538 464Q511 419 476.5 379.0Q442 339 389.0 297.5Q336 256 256.0 208.0Q176 160 57 101ZM687 809Q710 809 726.0 793.0Q742 777 742 754Q742 731 726.0 715.5Q710 700 687 700Q664 700 648.0 715.5Q632 731 632 754Q632 777 648.0 793.0Q664 809 687 809ZM687 589Q710 589 726.0 573.0Q742 557 742 534Q742 511 726.0 495.5Q710 480 687 480Q664 480 648.0 495.5Q632 511 632 534Q632 557 648.0 573.0Q664 589 687 589Z",
 };
+const wrongAnswerPenaltyMs = 5000;
 const letters = ["C", "D", "E", "F", "G", "A", "B"];
 const bounds = { staff: [0, 8], one: [-3, 11], two: [-5, 13] };
 const state = {
@@ -114,7 +115,7 @@ function focusAnswer() {
   const answer = $("answer");
   if (document.activeElement !== answer) answer.focus({ preventScroll: true });
 }
-function next(focus = true) {
+function next(focus = true, preserveFeedback = false) {
   const mode = $("clef").value;
   const [lo, hi] = bounds[$("range").value];
   const choices = [];
@@ -130,7 +131,7 @@ function next(focus = true) {
   $("answer").readOnly = false;
   $("submit").textContent = state.running ? "Submit" : "Check note";
   $("skip").disabled = false;
-  if (!state.running) feedback("");
+  if (!state.running && !preserveFeedback) feedback("");
   if (focus) focusAnswer();
 }
 function grade(skipped = false) {
@@ -154,7 +155,7 @@ function grade(skipped = false) {
   } else {
     state.streak = 0;
     feedback(
-      `${skipped ? "Skipped." : "Not quite."} The note is ${state.letter} (${state.letter}${state.octave}).`,
+      `${skipped ? "Skipped." : "Not quite."} The note is ${state.letter} (${state.letter}${state.octave}).${state.running ? " +5 seconds." : ""}`,
       "bad",
     );
   }
@@ -169,13 +170,9 @@ function grade(skipped = false) {
     next();
     return;
   }
-  $("submit").textContent = "Next note";
-  $("skip").disabled = true;
-  // Keep the keyboard open without scrolling to a text selection.
-  $("answer").value = "";
-  focusAnswer();
+  next(true, true);
 }
-const storageKey = "sheetMusicPractice.records.v1",
+const storageKey = "sheetMusicPractice.records.v2",
   themeKey = "sheetMusicPractice.theme.v1",
   soundKey = "sheetMusicPractice.sound.v1";
 let storageOK = true;
@@ -213,7 +210,17 @@ $("sound").addEventListener("click", () => {
   if (soundEnabled) playSound("correct");
 });
 try {
-  records = JSON.parse(readStorage(storageKey) || "{}") || {};
+  const savedRecords = readStorage(storageKey);
+  records = JSON.parse(savedRecords || readStorage("sheetMusicPractice.records.v1") || "{}") || {};
+  if (!savedRecords) {
+    for (const data of Object.values(records)) {
+      data.top = (data.top || []).map((record) => ({
+        ...record,
+        ms: record.ms + (record.total - record.correct) * wrongAnswerPenaltyMs,
+      })).sort((a, b) => a.ms - b.ms || b.correct - a.correct);
+    }
+    writeStorage(storageKey, JSON.stringify(records));
+  }
 } catch (e) {
   records = {};
 }
@@ -292,11 +299,13 @@ function renderRecords() {
     });
   });
   $("recordNote").textContent = storageOK
-    ? "Top 5 completed times for the selected clef, range and note count. Records are saved locally in this browser."
+    ? "Top 5 completed times including 5 seconds per wrong or skipped answer. Records are saved locally in this browser."
     : "Browser storage is unavailable. Records are kept only until this page closes.";
 }
 function updateTimer() {
-  if (state.running) state.elapsed = performance.now() - state.start;
+  if (state.running)
+    state.elapsed = performance.now() - state.start +
+      (state.attempted - state.correct) * wrongAnswerPenaltyMs;
   $("timer").textContent = timeText(state.elapsed);
   $("testProgress").textContent = `${state.attempted} / ${state.target}`;
   $("progressFill").style.width = `${(100 * state.attempted) / state.target}%`;
@@ -330,7 +339,7 @@ function layout() {
   $("reference").hidden = run;
   $("reset").textContent = run ? "Cancel test" : "Reset score";
   $("instructions").textContent = run
-    ? "Type A–G and press Enter. Each answer advances automatically."
+    ? "Type A–G and press Enter. Each answer advances automatically. Wrong or skipped answers add 5 seconds."
     : "Type A–G, then press Enter.";
   if (test) renderRecords();
 }
@@ -392,7 +401,7 @@ function finishTest() {
       ? "New fastest time!"
       : "Test complete";
   $("resultText").textContent =
-    `${timeText(r.ms)} · ${r.correct} of ${r.total} correct · ${Math.round((100 * r.correct) / r.total)}% accuracy.`;
+    `${timeText(r.ms)} · ${r.correct} of ${r.total} correct · ${Math.round((100 * r.correct) / r.total)}% accuracy. Includes ${((state.attempted - state.correct) * wrongAnswerPenaltyMs) / 1000}s in penalties.`;
   layout();
   $("startTest").focus();
 }
@@ -402,8 +411,7 @@ $("startTest").addEventListener("click", startTest);
 $("answerForm").addEventListener("submit", (e) => {
   e.preventDefault();
   if (state.mode === "test" && !state.running) return;
-  if (state.graded) next();
-  else grade();
+  grade();
 });
 $("skip").addEventListener("click", () => grade(true));
 $("reset").addEventListener("click", () => {
@@ -425,24 +433,7 @@ $("answer").addEventListener("input", () => {
   const answer = $("answer")
     .value.toUpperCase()
     .replace(/[^A-G]/g, "");
-  // Mobile keyboards can insert text without a letter keydown event.
-  if (state.mode === "practice" && state.graded && answer) next(false);
   $("answer").value = answer;
-});
-document.addEventListener("keydown", (e) => {
-  if (
-    state.mode === "practice" &&
-    state.graded &&
-    /^[a-g]$/i.test(e.key) &&
-    !e.ctrlKey &&
-    !e.metaKey &&
-    !e.altKey &&
-    !["SELECT", "SUMMARY"].includes(document.activeElement.tagName)
-  ) {
-    e.preventDefault();
-    next();
-    $("answer").value = e.key.toUpperCase();
-  }
 });
 next(false);
 updateStats();

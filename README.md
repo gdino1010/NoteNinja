@@ -34,15 +34,15 @@ You can also open `index.html` using IntelliJ's browser button without starting 
 
 1. Select a clef and note range.
 2. Type the displayed note's letter, **A–G**, and press **Enter** or click **Check note**. No octave number is required.
-3. Review the feedback, then click **Next note** or press **Enter** again. You can also type the next answer's letter to move on and begin answering.
+3. Each submitted answer immediately shows the next note and clears the input. Feedback about the previous answer stays visible until your next submission. Typing alone never changes the displayed note.
 
-**Skip note** reveals the answer and counts as an incorrect attempt. **Reset score** clears the current practice statistics.
+**Skip note** reveals the answer, counts as an incorrect attempt, and immediately advances to the next note. **Reset score** clears the current practice statistics.
 
 ### Timed test
 
 1. Select **Timed test**, choose your clef, range, and note count, then click **Start test**.
 2. Answer with **A–G** and **Enter**. Each answer advances automatically, and the timer starts as soon as the test begins.
-3. Complete all notes to see your time, accuracy, and personal bests. Incorrect and skipped notes count against accuracy.
+3. Complete all notes to see your time, accuracy, and personal bests. Incorrect and skipped notes count against accuracy and each add a five-second penalty to the displayed and saved time. The results show the total penalty. Existing saved times are updated to include penalties based on their incorrect and skipped answers.
 
 Settings are locked during a test. **Cancel test** ends the attempt without saving a record.
 
